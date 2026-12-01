@@ -17,7 +17,6 @@ export type TrafficLightProps = {
 
 export interface TrafficLightFeedbackProps {
   status: LightsDataResultStatus;
-  style: TrafficLightStyle;
   invalidThresholds?: ThresholdsConfig;
 }
 

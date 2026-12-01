@@ -53,7 +53,7 @@ export function TrafficLightPanel({
   const containerStyle = getStyles({ rows, cols, layoutMode, minLightWidth });
 
   if (status !== LIGHTS_DATA_RESULT_STATUSES.Success) {
-    return <TrafficLightFeedback status={status} invalidThresholds={invalidThresholds} style={style} />;
+    return <TrafficLightFeedback status={status} invalidThresholds={invalidThresholds} />;
   }
 
   return (
