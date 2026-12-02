@@ -57,3 +57,17 @@ test('Panel displays unsupported message when data format is unsupported', async
   await expect(await page.getByTestId(TEST_IDS.feedbackMsgContainer)).toHaveText('This data format is unsupported.');
   await expect(page.getByTestId(TEST_IDS.trafficLight)).not.toBeVisible();
 });
+
+test('Dynamic style displays threshold assistant when thresholds incorrectly set', async ({ panelEditPage, page }) => {
+  await panelEditPage.setVisualization('Traffic Light');
+  await panelEditPage.getCustomOptions('Traffic Light').getSelect('Traffic light style').selectOption('Dynamic');
+
+  const thresholdsAssistant = page.getByLabel('Invalid thresholds');
+  await expect(thresholdsAssistant).toBeVisible();
+  await expect(page.getByTestId(TEST_IDS.trafficLight)).not.toBeVisible();
+
+  await page.getByRole('button', { name: /add Threshold/i }).click();
+
+  await expect(thresholdsAssistant).not.toBeVisible();
+  await expect(page.getByTestId(TEST_IDS.styleDynamic)).toBeVisible();
+});
