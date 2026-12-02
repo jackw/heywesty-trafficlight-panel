@@ -22,6 +22,13 @@ describe('TrafficLightFeedback', () => {
     expect(screen.getByText('Invalid thresholds')).toBeInTheDocument();
   });
 
+  it('shows the invalid thresholds message when no thresholds are defined', () => {
+    render(<TrafficLightFeedback status={LIGHTS_DATA_RESULT_STATUSES.IncorrectThresholds} />);
+
+    expect(screen.getByText('Invalid thresholds')).toBeInTheDocument();
+    expect(screen.getAllByText('Threshold not configured')).toHaveLength(3);
+  });
+
   it('renders nothing for a success status', () => {
     const { container } = render(<TrafficLightFeedback status={LIGHTS_DATA_RESULT_STATUSES.Success} />);
 
