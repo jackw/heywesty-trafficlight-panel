@@ -4,7 +4,7 @@ import { Alert, Icon, useStyles2 } from '@grafana/ui';
 import React from 'react';
 
 export default function ThresholdsAssistant({ thresholds }: { thresholds?: ThresholdsConfig }) {
-  const validSteps = validateThresholds(thresholds!);
+  const validSteps = validateThresholds(thresholds);
   const styles = useStyles2(getStyles);
   return (
     <Alert title="Invalid thresholds" severity="warning" style={{ maxWidth: 500 }}>
@@ -40,8 +40,8 @@ function ThresholdFeedback({ isValid, index }: { isValid: boolean; index: number
   );
 }
 
-function validateThresholds(thresholds: ThresholdsConfig) {
-  const { steps } = thresholds;
+function validateThresholds(thresholds?: ThresholdsConfig) {
+  const steps = thresholds?.steps ?? [];
   const validNumberOfSteps = Array(3).fill(null);
   const result = validNumberOfSteps.map((_, i) => {
     return {

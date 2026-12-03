@@ -1,11 +1,11 @@
 import { css } from '@emotion/css';
 import React from 'react';
 
-import { LIGHTS_DATA_RESULT_STATUSES, TEST_IDS, TRAFFIC_LIGHT_STYLES } from '../constants';
+import { LIGHTS_DATA_RESULT_STATUSES, TEST_IDS } from '../constants';
 import { TrafficLightFeedbackProps } from '../types';
 import ThresholdsAssistant from './ThresholdsAssistant';
 
-export default function TrafficLightFeedback({ status, style, invalidThresholds }: TrafficLightFeedbackProps) {
+export default function TrafficLightFeedback({ status, invalidThresholds }: TrafficLightFeedbackProps) {
   const centeredContent = css({
     width: '100%',
     height: '100%',
@@ -30,7 +30,7 @@ export default function TrafficLightFeedback({ status, style, invalidThresholds 
     );
   }
 
-  if (status === LIGHTS_DATA_RESULT_STATUSES.IncorrectThresholds && style !== TRAFFIC_LIGHT_STYLES.Dynamic) {
+  if (status === LIGHTS_DATA_RESULT_STATUSES.IncorrectThresholds) {
     return (
       <div className={centeredContent}>
         <ThresholdsAssistant thresholds={invalidThresholds} />
