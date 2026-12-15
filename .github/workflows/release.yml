@@ -22,4 +22,5 @@ jobs:
       - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.3
         with:
           policy_token: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+          node-version: '24'
           attestation: true
